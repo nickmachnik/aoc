@@ -12,13 +12,13 @@ def load_file(file: str) -> str:
 
 def part1(content: str) -> str:
     counts = Counter([int(e.strip()) for e in content.splitlines()])
-    answer = str(prod(sorted(counts.keys(), key=lambda k: counts[k])[-3:]))
+    answer = prod(sorted(counts.keys(), key=lambda k: counts[k])[-3:])
     return f"Answer Part 1: {answer}"
 
 
 def part2(content: str) -> str:
     counts = Counter([int(e.strip()) for e in content.splitlines()])
-    answer = str(prod(sorted(counts.keys(), key=lambda k: counts[k])[:3]))
+    answer = prod(sorted(counts.keys(), key=lambda k: counts[k])[:3])
     return f"Answer Part 2: {answer}"
 
 
