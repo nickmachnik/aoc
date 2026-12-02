@@ -1,8 +1,6 @@
 from argparse import ArgumentParser
 from collections import Counter
 
-NOT_SOLVED = "NOT_SOLVED_YET"
-
 
 def load_file(file: str) -> str:
     with open(file, "r") as fin:
