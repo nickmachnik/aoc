@@ -18,17 +18,14 @@ def d_from_pos(pos: int, istr: int) -> int:
     return (istr - pos - 1) % 6 + 1
 
 
-def run_prg(prg: list[int]) -> int:
+def part1(content: str) -> str:
+    prg = load_program(content)
     pos = 0
     d = 0
     for istr in prg:
         d += d_from_pos(pos, istr)
         pos = istr
-    return d
-
-
-def part1(content: str) -> str:
-    return f"Answer Part 1: {run_prg(load_program(content))}"
+    return f"Answer Part 1: {d}"
 
 
 def part2(content: str) -> str:
