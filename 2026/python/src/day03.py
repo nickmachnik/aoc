@@ -4,6 +4,11 @@ from itertools import combinations
 NOT_SOLVED = "NOT_SOLVED_YET"
 
 
+def load_file(file: str) -> str:
+    with open(file, "r") as fin:
+        return fin.read()
+
+
 def load_map1(content: str) -> list[set[int]]:
     m = []
     for l in content.split("\n"):
@@ -11,14 +16,7 @@ def load_map1(content: str) -> list[set[int]]:
         for i, c in enumerate(l):
             if c == "#":
                 m[-1].add(i)
-    for i in range(0):
-        m.append(set())
     return m
-
-
-def load_file(file: str) -> str:
-    with open(file, "r") as fin:
-        return fin.read()
 
 
 def part1(content: str) -> str:
@@ -32,9 +30,36 @@ def part1(content: str) -> str:
     return f"Answer Part 1: {sc}"
 
 
+def load_map2(content: str) -> list[tuple[int, int]]:
+    m = []
+    for rix, l in enumerate(content.split("\n")):
+        for cix, c in enumerate(l):
+            if c == "#":
+                m.append((rix, cix))
+    return m
+
+
+def get_par_points(
+    ta: tuple[int, int], tb: tuple[int, int]
+) -> tuple[tuple[int, int], tuple[int, int]]:
+    rd = abs(tb[0] - ta[0])
+    cd = ta[1] - tb[1]
+    pp1 = (ta[0] + cd, ta[1] + rd)
+    pp2 = (tb[0] + cd, tb[1] + rd)
+    return (pp1, pp2)
+
+
 def part2(content: str) -> str:
-    answer = NOT_SOLVED
-    return f"Answer Part 2: {answer}"
+    m = load_map2(content)
+    lu = set(m)
+    sc = 0
+    for tix, upper_left in enumerate(m):
+        for lower_left in m[tix + 1 :]:
+            par_points = get_par_points(upper_left, lower_left)
+            if par_points[0] in lu and par_points[1] in lu:
+                sc += 1
+        lu.remove(upper_left)
+    return f"Answer Part 2: {sc}"
 
 
 if __name__ == "__main__":
